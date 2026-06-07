@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ilham Julianto · Portofolio Elegan</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-alt: #f5f3f0;
+      --text: #2c2c2c;
+      --text-soft: #6b6b6b;
+      --text-muted: #9a9a9a;
+      --accent: #b8924b;
+      --accent-deep: #8b6914;
+      --accent-soft: #efe3cc;
+      --border: #e8e3db;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.04), 0 2px 10px rgba(0,0,0,0.02);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.03);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 80px;
+      background-image: radial-gradient(ellipse at 20% 10%, #f7f5f0 0%, transparent 55%),
+                        radial-gradient(ellipse at 80% 90%, #f3efe8 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* ---------- Navigation ---------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(250, 250, 249, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(184, 146, 75, 0.15);
+      z-index: 1000;
+      padding: 0 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #2c2c2c;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+    .nav-logo .accent-dot {
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-menu a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      transition: var(--transition);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: #1e1e1e;
+    }
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #2c2c2c;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ---------- Container ---------- */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 3rem 3.5rem;
+      margin-bottom: 3.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(184,146,75,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+
+    /* Foto Profil */
+    .profile-pic-wrapper {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5f0e5 0%, #ede3cf 100%);
+      box-shadow: 0 10px 25px rgba(150, 120, 50, 0.2);
+      border: 3px solid #d4bf8c;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .profile-pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .initials-fallback {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #5c4815;
+      letter-spacing: 1px;
+      background: inherit;
+      display: none;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1e1e1e;
+      letter-spacing: -0.5px;
+      margin: 0;
+    }
+    .hero .subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      font-style: italic;
+      font-family: var(--font-display);
+      letter-spacing: 0.3px;
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin-top: 0.2rem;
+    }
+    .hero .btn-elegant {
+      margin-top: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: #5c4815;
+      padding: 0.75rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(2px);
+    }
+    .hero .btn-elegant:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(184, 146, 75, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .hero-desc {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      padding-right: 1rem;
+    }
+
+    /* ---------- Section Title ---------- */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #1e1e1e;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      letter-spacing: -0.3px;
+    }
+    .section-title .title-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+      background: rgba(184,146,75,0.1);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(2px);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: #d4c8af;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .data-list p {
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .data-list i {
+      color: var(--accent-deep);
+      width: 18px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    .ringkasan-text {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      font-weight: 400;
+      margin-top: 0.3rem;
+    }
+    .card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      color: #2c2c2c;
+      letter-spacing: -0.2px;
+    }
+
+    /* Timeline */
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .timeline-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(184,146,75,0.2);
+      margin-top: 5px;
+      z-index: 2;
+    }
+    .timeline-line {
+      width: 1px;
+      flex-grow: 1;
+      background: var(--border);
+      margin-top: 6px;
+    }
+    .timeline-content h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 0.2rem;
+      color: #1e1e1e;
+    }
+    .timeline-content .company {
+      font-weight: 600;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-content .period {
+      display: inline-block;
+      background: rgba(184,146,75,0.08);
+      padding: 0.2rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6b5b3a;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+    .timeline-content p {
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-category {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 1.6rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .skill-category:hover {
+      border-color: #cdb88c;
+      box-shadow: var(--shadow);
+    }
+    .skill-category h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #2c2c2c;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-category ul {
+      list-style: none;
+    }
+    .skill-category li {
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-soft);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .skill-category li i {
+      color: var(--accent);
+      font-size: 0.5rem;
+    }
+
+    /* Kontak */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .contact-item {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 1.3rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      flex: 1 1 200px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: #fefdfb;
+      box-shadow: var(--shadow);
+    }
+    .contact-icon {
+      font-size: 1.6rem;
+      color: #7a6328;
+      width: 36px;
+      text-align: center;
+    }
+    .contact-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .contact-text span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        text-align: center;
+      }
+      .hero-identity {
+        align-items: center;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 700px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        background: rgba(250,250,249,0.98);
+        position: absolute;
+        top: 80px;
+        right: 1rem;
+        width: 200px;
+        padding: 1.2rem;
+        border-radius: 16px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+      }
+      .nav-menu.show {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      .container {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      Ilham<span class="accent-dot">.</span>
+    </a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <i class="fas fa-bars-staggered"></i>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#tentang" class="active">Tentang</a></li>
+      <li><a href="#pengalaman">Karier</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-identity">
+        <!-- 
+          =====================================================
+          FOTO PROFIL SUDAH TERTANAM (BASE64)
+          Saat ini menggunakan placeholder inisial "IJ".
+          Untuk mengganti dengan foto Anda sendiri:
+          1. Ubah foto ke base64 (gunakan tool seperti base64-image.de)
+          2. Salin kode lengkap "data:image/jpeg;base64,..."
+          3. Tempelkan menggantikan src di bawah ini.
+          =====================================================
+        -->
+        <div class="profile-pic-wrapper">
+          <img class="profile-pic" 
+               src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmNWYwZTUiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkwIiBmaWxsPSIjZWRlM2NmIiBzdHJva2U9IiNkNGJmOGMiIHN0cm9rZS13aWR0aD0iNiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTE1IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBzZXJpZiIgZm9udC1zaXplPSI4MCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM1YzQ4MTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklKPC90ZXh0Pjwvc3ZnPg==" 
+               alt="Foto Profil Ilham Julianto"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="initials-fallback">IJ</div>
+        </div>
+        <h1>Ilham Julianto</h1>
+        <p class="subtitle">Site Supervisor · Drafter · Estimator</p>
+        <a href="#kontak" class="btn-elegant">
+          <i class="fas fa-paper-plane"></i> Hubungi Saya
+        </a>
+      </div>
+      <div class="hero-desc">
+        <p style="font-weight: 500; margin-bottom: 0.8rem; font-size: 1.05rem; color: #1e1e1e;">Ringkasan Pribadi</p>
+        <p>Profesional yang disiplin dan serbabisa dengan kombinasi pengalaman di bidang manufaktur dan manajemen konstruksi. Memiliki latar belakang 2 tahun sebagai Operator Produksi di PT Yamaha Indonesia Motor MFG yang membentuk karakter kerja cepat, tepat, dan patuh K3. Melanjutkan karir sukses selama 3 tahun sebagai Site Supervisor, mengawasi pembangunan 1.000+ unit rumah subsidi serta proyek infrastruktur. Mahir mengoperasikan AutoCAD dan menyusun RAB untuk mendukung kelancaran operasional dan kontrol biaya di lapangan.</p>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang">
+      <h2 class="section-title">
+        <span class="title-icon"><i class="fas fa-user"></i></span> Data Diri
+      </h2>
+      <div class="about-grid">
+        <div class="card data-list">
+          <h3>Identitas</h3>
+          <p><i class="fas fa-user-pen"></i> <strong>Ilham Julianto</strong></p>
+          <p><i class="fas fa-cake-candles"></i> Bekasi, 6 Juli 2002</p>
+          <p><i class="fas fa-location-dot"></i> Bekasi, Jawa Barat, Indonesia</p>
+          <p style="margin-top: 0.8rem;"><i class="fas fa-briefcase"></i> Site Supervisor Project</p>
+        </div>
+        <div class="card">
+          <h3>Profil Singkat</h3>
+          <p class="ringkasan-text">
+            Disiplin, adaptif, dan berorientasi pada hasil. Berbekal pengalaman di manufaktur kelas dunia serta manajemen proyek konstruksi, saya membawa standar kerja tinggi, kemampuan teknis AutoCAD, dan ketajaman dalam menyusun RAB. Terbiasa memimpin tim lapangan dan memastikan proyek selesai tepat waktu, sesuai anggaran, dengan kualitas terjaga.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section id="pengalaman" style="margin-top: 3.5rem;">
+      <h2 class="section-title">
+        <span class="title-icon"><i class="fas fa-briefcase"></i></span> Pengalaman
+      </h2>
+      <div class="card">
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+          </div>
+          <div class="timeline-content">
+            <h3>Site Supervisor Project</h3>
+            <div class="company">Imanan Holding Group</div>
+            <span class="period">2023 – 2026 · 3 Tahun</span>
+            <p>Memimpin pengawasan pembangunan 1.000+ unit rumah subsidi dan proyek infrastruktur. Menyusun RAB, shop drawing, serta memastikan progres sesuai target mutu, waktu, dan K3. Mengelola logistik material dan koordinasi tim lapangan.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line" style="background: transparent;"></div>
+          </div>
+          <div class="timeline-content">
+            <h3>Operator Produksi</h3>
+            <div class="company">PT. Yamaha Indonesia Motor MFG</div>
+            <span class="period">2021 – 2022 · 2 Tahun</span>
+            <p>Bekerja di lini produksi dengan standar tinggi: cepat, tepat, dan patuh terhadap prosedur K3. Mengembangkan disiplin, ketelitian, serta orientasi target dalam lingkungan manufaktur modern.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian" style="margin-top: 3.5rem;">
+      <h2 class="section-title">
+        <span class="title-icon"><i class="fas fa-gem"></i></span> Keahlian
+      </h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4><i class="fas fa-hard-hat"></i> Teknis Konstruksi</h4>
+          <ul>
+            <li><i class="fas fa-circle"></i> Manajemen Proyek Perumahan</li>
+            <li><i class="fas fa-circle"></i> Infrastruktur Jalan & Drainase</li>
+            <li><i class="fas fa-circle"></i> Analisis & Estimasi Biaya (RAB)</li>
+            <li><i class="fas fa-circle"></i> Shop Drawing & Revisi</li>
+            <li><i class="fas fa-circle"></i> Logistik & Material</li>
+            <li><i class="fas fa-circle"></i> Opname Pekerjaan</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4><i class="fas fa-laptop"></i> Software & Tools</h4>
+          <ul>
+            <li><i class="fas fa-circle"></i> AutoCAD</li>
+            <li><i class="fas fa-circle"></i> Microsoft Excel</li>
+            <li><i class="fas fa-circle"></i> Microsoft Word</li>
+            <li><i class="fas fa-circle"></i> Canva</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4><i class="fas fa-helmet-safety"></i> Manufaktur & Sistem</h4>
+          <ul>
+            <li><i class="fas fa-circle"></i> Control Quality</li>
+            <li><i class="fas fa-circle"></i> Target Oriented</li>
+            <li><i class="fas fa-circle"></i> K3 & Disiplin Tinggi</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4><i class="fas fa-people-arrows"></i> Manajemen</h4>
+          <ul>
+            <li><i class="fas fa-circle"></i> Komunikasi Lapangan</li>
+            <li><i class="fas fa-circle"></i> Koordinasi Tim</li>
+            <li><i class="fas fa-circle"></i> Penjadwalan & Waktu</li>
+            <li><i class="fas fa-circle"></i> Bekerja di Bawah Tekanan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" style="margin-top: 3.5rem;">
+      <h2 class="section-title">
+        <span class="title-icon"><i class="fas fa-envelope"></i></span> Kontak
+      </h2>
+      <div class="contact-grid">
+        <a href="mailto:ilhamjuliantotsm@gmail.com" class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-text"><strong>Email</strong><span>ilhamjuliantotsm@gmail.com</span></div>
+        </a>
+        <a href="https://wa.me/6283159523632" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-text"><strong>WhatsApp</strong><span>+62 831 5952 3632</span></div>
+        </a>
+        <a href="https://instagram.com/IlhamJulianto2" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div class="contact-text"><strong>Instagram</strong><span>@IlhamJulianto2</span></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="contact-text"><strong>Jobstreet</strong><span>Ilham Julianto</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Ilham Julianto — Portofolio Pribadi. Dibangun dengan standar tinggi.
+  </footer>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (toggle && navMenu) {
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('show');
+        });
+        document.addEventListener('click', (e) => {
+          if (!toggle.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('show');
+          }
+        });
+      }
+
+      const navLinks = document.querySelectorAll('.nav-menu a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const id = this.getAttribute('href').substring(1);
+          const section = document.getElementById(id);
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            navMenu.classList.remove('show');
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+          }
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section[id]');
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 130;
+          const bottom = top + sec.offsetHeight;
+          const id = sec.getAttribute('id');
+          if (scrollY >= top && scrollY < bottom) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
